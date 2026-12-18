@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #10131d;
+  color: #f3f4f8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app {
+  width: min(100% - 32px, 850px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 32px 0 24px;
+  border-bottom: 1px solid #2b3040;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #a99bff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.subtitle {
+  margin-bottom: 0;
+  color: #aeb4c5;
+}
+
+.chats {
+  flex: 1;
+  padding: 24px 0 160px;
+}
+
+.empty-state {
+  padding: 48px 20px;
+  color: #aeb4c5;
+  text-align: center;
+}
+
+.empty-state h2 {
+  color: #f3f4f8;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.user,
+.ai {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.user {
+  align-self: flex-end;
+  background: #39345d;
+}
+
+.ai {
+  align-self: stretch;
+  background: #1c2130;
+}
+
+.prompt-box {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding: 16px 0 20px;
+  background: #10131d;
+}
+
+.prompt-box label {
+  color: #c5cada;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.prompt-box select,
+.prompt-box input,
+.prompt-box button {
+  min-height: 46px;
+  border: 1px solid #363c4e;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.prompt-box select,
+.prompt-box input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #1c2130;
+  color: #f3f4f8;
+}
+
+.prompt-box select:focus,
+.prompt-box input:focus {
+  outline: 2px solid #a99bff;
+  outline-offset: 2px;
+}
+
+.prompt-row {
+  display: flex;
+  gap: 10px;
+}
+
+.prompt-box button {
+  padding: 0 22px;
+  border: 0;
+  background: #a99bff;
+  color: #151321;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.prompt-box button:hover {
+  background: #c0b7ff;
+}
+
+.error {
+  margin-bottom: 2px;
+  color: #ff9a9a;
+}
+
+@media (max-width: 520px) {
+  .prompt-row {
+    flex-direction: column;
+  }
+}

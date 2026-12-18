@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/global.css" />
+    <title>Anime Chat</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">YOUR ANIME COMPANION</p>
+          <h1>Anime Chat</h1>
+          <p class="subtitle">Ask about series, characters, genres, and watch order.</p>
+        </div>
+      </header>
+
+      <section class="chats" aria-live="polite">
+        <% if (chats.length === 0) { %>
+          <div class="empty-state">
+            <h2>Start an anime conversation</h2>
+            <p>Ask a question to get started. Your chat history will be remembered.</p>
+          </div>
+        <% } %>
+        <% chats.forEach((chat) => { %>
+          <article class="chat">
+            <p class="user"><%= chat.user_prompt %></p>
+            <p class="ai"><%= chat.ai_response %></p>
+          </article>
+        <% }) %>
+      </section>
+
+      <form class="prompt-box" action="/new" method="post">
+        <% if (error) { %>
+          <p class="error" role="alert"><%= error %></p>
+        <% } %>
+        <label for="model">Gemini model</label>
+        <select id="model" name="model" required>
+          <option value="" disabled <%= selectedModel ? "" : "selected" %>>Select a model</option>
+          <% modelOptions.forEach((model) => { %>
+            <option value="<%= model.id %>" <%= selectedModel === model.id ? "selected" : "" %>>
+              <%= model.name %>
+            </option>
+          <% }) %>
+        </select>
+        <label for="prompt">Your anime question</label>
+        <div class="prompt-row">
+          <input
+            id="prompt"
+            type="text"
+            name="prompt"
+            placeholder="e.g. What order should I watch Fate in?"
+            value="<%= prompt %>"
+            required
+          />
+          <button type="submit">Ask</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
