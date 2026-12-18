@@ -41,4 +41,4 @@ Anime Chat is an anime information assistant built from the `Session-4/ai-app` s
 
 ## Live app
 
-https://chat-app-ehhsens-projects.vercel.app
+https://chat-app-xi-ten-v5mrd31dob.vercel.app
